@@ -11,6 +11,21 @@ These skills follow the [Agent Skills specification](https://agentskills.io/spec
 /plugin install obsidian@obsidian-skills
 ```
 
+### Claude Cowork / claude.ai
+
+Skills in Claude Cowork and claude.ai chat are managed at the account level. Zip each skill folder so the folder itself is at the root of the zip (e.g. `obsidian-markdown/SKILL.md`):
+
+```sh
+cd skills && for s in */; do zip -r "../${s%/}.zip" "$s"; done
+```
+
+Then upload each zip at claude.ai → **Settings → Capabilities → Skills → Upload skill**. When Cowork works in your vault folder, the skills trigger automatically on `.md`, `.base`, and `.canvas` files.
+
+Notes:
+
+- `obsidian-cli` requires the [Obsidian CLI](https://help.obsidian.md/cli) and a running Obsidian instance on the same machine, so it only works in local (folder) sessions, not remote ones.
+- `defuddle` requires Node.js (`npm install -g defuddle`).
+
 ### npx skills
 
 ```
